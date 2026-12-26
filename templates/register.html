@@ -1,0 +1,18 @@
+{# pset 9 finance as been used here. #}
+{% extends "layout.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<form class="card narrow" action="{{ url_for('register') }}" method="post">
+    <h1>Register</h1>
+    <label>Username
+        <input name="username"  minlength="3" maxlength="30" required >
+    </label>
+    <label>Password
+        <input name="password" type="password" minlength="8" required>
+    </label>
+    <label>Confirm password
+        <input name="confirmation" type="password" required>
+    </label>
+    <button type="submit">Create account</button>
+</form>
+{% endblock %}

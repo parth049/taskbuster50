@@ -1,0 +1,14 @@
+{# pset 9 finance as been used here. #}
+{% extends "layout.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<form class="card narrow" action="/login" method="post">
+    <h1>Log in</h1>
+    <label>Username</label>
+    <input name="username" type="text" autocomplete="off" required autofocus>
+    <label>Password</label>
+    <input name="password" type="password" autocomplete="off" required>
+    <button type="submit">Log in</button>
+</form>
+{% endblock %}
+

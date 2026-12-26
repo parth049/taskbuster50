@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Archive{% endblock %}
+{% block content %}
+<h1>Popped tasks</h1>
+{% if tasks %}
+    {% for task in tasks %}
+        <div class="card archive-row">
+            <div>
+                <strong>{{ task.title }}</strong>
+                <small>{{ task.category }} - popped {{ task.done_at }}</small>
+            </div>
+            <div class="actions">
+                <form class="delete-form" action="/delete/{{ task.id }}" method="post">
+                    <button class="danger" type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="empty">Nothing popped....</p>
+{% endif %}
+{% endblock %}

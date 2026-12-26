@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% block title %}Board{% endblock %}
+{% block content %}
+<div class="top-bar">
+    <div class="stats">
+        <span><strong id="active-count">{{ counts.active }}</strong> Active</span>
+        <span><strong id="popped-today-count">{{ counts.popped_today }}</strong> Today</span>
+        <span><strong id="total-popped-count">{{ counts.total_popped }}</strong> Total</span>
+    </div>
+
+    <nav class="filters">
+        <a class="pill {% if selected_category == 'All' %}selected{% endif %}" href="/">All</a>
+        {% for category in categories %}
+            <a class="pill {% if category == selected_category %}selected{% endif %}" href="/?category={{ category }}">{{ category }}</a>
+        {% endfor %}
+    </nav>
+</div>
+
+<section class="board" id="board">
+    {% for task in tasks %}
+        <div class="bubble-item">
+            <button type="button"
+                    class="bubble"
+                    style="background-color: {{ task.color }}; color: {{ task.color|text_color }};"
+                    data-task-id="{{ task.id }}"
+                    title="{{ task.note or task.title }}">
+                <span class="bubble-title">{{ task.title }}</span>
+            </button>
+            <a class="edit-link" href="/edit/{{ task.id }}">Edit</a>
+        </div>
+    {% endfor %}
+
+    <p id="empty-message" class="empty" {% if tasks %}hidden{% endif %}>No bubbles here. Click + to add one.</p>
+
+    <button type="button" id="open-add-btn" class="add-btn" title="Add bubble">+</button>
+</section>
+
+<div id="add-modal" class="modal" hidden>
+    <form class="card narrow modal-card" action="/add" method="post">
+        <h2>New bubble</h2>
+        <label>Task
+            <input id="new-title" name="title" placeholder="What needs to be done?" maxlength="60" required>
+        </label>
+        <label>Category
+            <select name="category">
+                {% for category in categories %}
+                    <option value="{{ category }}" {% if category == "General" %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="color-field">Bubble color
+            <input name="color" type="color" value="#b8d4ff">
+        </label>
+        <label>Note
+            <input name="note" placeholder="Optional note" maxlength="300">
+        </label>
+        <div class="modal-actions">
+            <button type="button" id="close-add-btn" class="secondary">Cancel</button>
+            <button type="submit">Add bubble</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

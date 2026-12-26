@@ -1,0 +1,341 @@
+/*help of claude is taken here (mainly in bubble texture)*/
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f7f5f0;
+    color: #1f2933;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd8cc;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a {
+    color: #364fc7;
+}
+
+main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 16px;
+}
+
+/* Forms */
+input, select, textarea, button {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #ddd8cc;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #364fc7;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.secondary {
+    background-color: #e5e7eb;
+    color: #1f2933;
+}
+
+.danger {
+    background-color: #c92a2a;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #ddd8cc;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.narrow {
+    max-width: 420px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.narrow h1,
+.narrow h2 {
+    margin: 0;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.color-field {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-field input {
+    width: 60px;
+    height: 40px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.flash {
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    background-color: #fff0f0;
+    border: 1px solid #c92a2a;
+    border-radius: 8px;
+}
+
+/* Top bar above the board */
+.top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.stats {
+    display: flex;
+    gap: 18px;
+    color: #627080;
+    font-size: 0.95rem;
+}
+
+.stats strong {
+    color: #1f2933;
+    font-size: 1.15rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    padding: 5px 13px;
+    border: 1px solid #ddd8cc;
+    border-radius: 20px;
+    background-color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.pill.selected {
+    background-color: #364fc7;
+    border-color: #364fc7;
+    color: #ffffff;
+}
+
+/* Open bubble board */
+.board {
+    position: relative;
+    width: 100%;
+    height: 72vh;
+    min-height: 460px;
+    background-color: #ffffff;
+    border: 1px solid #ddd8cc;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.bubble-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.bubble {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 132px;
+    height: 132px;
+    padding: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    overflow: hidden;
+    word-wrap: break-word;
+    background-image: radial-gradient(
+        circle at 30% 25%,
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(255, 255, 255, 0.18) 28%,
+        rgba(255, 255, 255, 0) 60%,
+        rgba(0, 0, 0, 0.14) 100%
+    );
+    box-shadow:
+        inset -6px -10px 16px rgba(0, 0, 0, 0.12),
+        inset 6px 8px 14px rgba(255, 255, 255, 0.75),
+        0 8px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s;
+}
+
+/* Glossy highlight on the bubble */
+.bubble::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 24px;
+    width: 30px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+    transform: rotate(-30deg);
+    pointer-events: none;
+}
+
+.bubble:hover {
+    transform: scale(1.07);
+}
+
+.bubble.popping {
+    animation: pop 240ms ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes pop {
+    to {
+        transform: scale(1.45);
+        opacity: 0;
+    }
+}
+
+.edit-link {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    text-decoration: none;
+}
+
+.bubble-item:hover .edit-link {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* + button in the corner of the board */
+.add-btn {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 2rem;
+    line-height: 1;
+    box-shadow: 0 6px 16px rgba(54, 79, 199, 0.35);
+    transition: transform 0.15s;
+}
+
+.add-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Add-task popup modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-card {
+    width: 100%;
+    margin: 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+/* Empty message inside the board */
+.board .empty {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    color: #627080;
+}
+
+.empty[hidden] {
+    display: none;
+}
+
+/* Archive */
+.archive-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.archive-row small {
+    display: block;
+    color: #627080;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.empty {
+    text-align: center;
+    color: #627080;
+}
